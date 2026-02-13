@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RASIK POKHREL // SYSTEM ONLINE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Share Tech Mono', monospace;
+            background: #0a0a0f;
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Animated background layers */
+        .bg-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        /* Hexagon grid */
+        .hex-grid {
+            background-image: 
+                linear-gradient(30deg, transparent 48%, rgba(0, 255, 255, 0.05) 49%, rgba(0, 255, 255, 0.05) 51%, transparent 52%),
+                linear-gradient(90deg, transparent 48%, rgba(0, 255, 255, 0.05) 49%, rgba(0, 255, 255, 0.05) 51%, transparent 52%),
+                linear-gradient(150deg, transparent 48%, rgba(0, 255, 255, 0.05) 49%, rgba(0, 255, 255, 0.05) 51%, transparent 52%);
+            background-size: 80px 140px;
+            animation: hexMove 20s linear infinite;
+            opacity: 0.3;
+        }
+
+        @keyframes hexMove {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(140px); }
+        }
+
+        /* Glowing particles */
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #0ff;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #0ff;
+            animation: float-particle linear infinite;
+        }
+
+        @keyframes float-particle {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-10vh) translateX(50px);
+                opacity: 0;
+            }
+        }
+
+        /* Neon orbs */
+        .neon-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            animation: orbit 15s ease-in-out infinite;
+        }
+
+        .orb1 {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(0, 255, 255, 0.4), transparent);
+            top: 20%;
+            right: 10%;
+        }
+
+        .orb2 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 0, 255, 0.3), transparent);
+            bottom: 10%;
+            left: 5%;
+            animation-delay: -5s;
+        }
+
+        .orb3 {
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, rgba(0, 100, 255, 0.3), transparent);
+            top: 50%;
+            left: 50%;
+            animation-delay: -10s;
+        }
+
+        @keyframes orbit {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+            }
+            25% {
+                transform: translate(30px, -30px) scale(1.1);
+            }
+            50% {
+                transform: translate(-20px, 20px) scale(0.9);
+            }
+            75% {
+                transform: translate(40px, 30px) scale(1.05);
+            }
+        }
+
+        /* Main container */
+        .container {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        /* Glitch name */
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .name {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: clamp(3rem, 12vw, 10rem);
+            font-weight: 700;
+            line-height: 0.9;
+            color: #fff;
+            position: relative;
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: -0.03em;
+            animation: fadeSlideIn 1s ease-out;
+        }
+
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .name::before,
+        .name::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .name::before {
+            color: #0ff;
+            z-index: -1;
+            animation: glitchTop 3s infinite;
+        }
+
+        .name::after {
+            color: #f0f;
+            z-index: -2;
+            animation: glitchBottom 2.5s infinite reverse;
+        }
+
+        @keyframes glitchTop {
+            0%, 90%, 100% {
+                clip-path: inset(0 0 0 0);
+                transform: translate(0);
+            }
+            92% {
+                clip-path: inset(10% 0 60% 0);
+                transform: translate(-3px, 2px);
+            }
+            94% {
+                clip-path: inset(30% 0 30% 0);
+                transform: translate(3px, -2px);
+            }
+        }
+
+        @keyframes glitchBottom {
+            0%, 90%, 100% {
+                clip-path: inset(0 0 0 0);
+                transform: translate(0);
+            }
+            91% {
+                clip-path: inset(50% 0 20% 0);
+                transform: translate(2px, 2px);
+            }
+            93% {
+                clip-path: inset(70% 0 5% 0);
+                transform: translate(-2px, -2px);
+            }
+        }
+
+        /* Animated subtitle */
+        .role {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: clamp(1.2rem, 4vw, 2.5rem);
+            font-weight: 500;
+            color: #0ff;
+            letter-spacing: 0.5em;
+            text-transform: uppercase;
+            margin-top: 1rem;
+            position: relative;
+            animation: fadeSlideIn 1s ease-out 0.3s both;
+        }
+
+        .role::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #0ff, transparent);
+            animation: scanLine 2s ease-in-out infinite;
+        }
+
+        @keyframes scanLine {
+            0%, 100% {
+                transform: translateX(-100%);
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        /* Info panel */
+        .info-panel {
+            background: rgba(0, 255, 255, 0.03);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            border-radius: 0;
+            padding: 2.5rem;
+            max-width: 700px;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            animation: fadeSlideIn 1s ease-out 0.6s both;
+        }
+
+        .info-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.1), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            100% {
+                left: 100%;
+            }
+        }
+
+        /* Corner decorations */
+        .info-panel::after {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: -1px;
+            width: 30px;
+            height: 30px;
+            border-top: 3px solid #0ff;
+            border-left: 3px solid #0ff;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+                box-shadow: 0 0 0 rgba(0, 255, 255, 0.4);
+            }
+            50% {
+                opacity: 0.7;
+                box-shadow: 0 0 20px rgba(0, 255, 255, 0.6);
+            }
+        }
+
+        .corner {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .corner-tr {
+            top: -1px;
+            right: -1px;
+            border-top: 3px solid #0ff;
+            border-right: 3px solid #0ff;
+            animation-delay: 0.5s;
+        }
+
+        .corner-bl {
+            bottom: -1px;
+            left: -1px;
+            border-bottom: 3px solid #0ff;
+            border-left: 3px solid #0ff;
+            animation-delay: 1s;
+        }
+
+        .corner-br {
+            bottom: -1px;
+            right: -1px;
+            border-bottom: 3px solid #0ff;
+            border-right: 3px solid #0ff;
+            animation-delay: 1.5s;
+        }
+
+        /* Bio text */
+        .bio-text {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .highlight {
+            color: #0ff;
+            font-weight: 700;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+        }
+
+        /* Skill bars */
+        .skills {
+            margin-top: 2rem;
+        }
+
+        .skill-item {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .skill-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .skill-bar {
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #0ff, #0af);
+            box-shadow: 0 0 10px #0ff;
+            animation: fillBar 1.5s ease-out;
+            position: relative;
+        }
+
+        .skill-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 50px;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shimmerBar 2s infinite;
+        }
+
+        @keyframes fillBar {
+            from {
+                width: 0;
+            }
+        }
+
+        @keyframes shimmerBar {
+            0% {
+                transform: translateX(-100%);
+            }
+            100% {
+                transform: translateX(400%);
+            }
+        }
+
+        /* Status indicator */
+        .status {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid #0ff;
+            padding: 1rem 1.5rem;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.9rem;
+            z-index: 100;
+            animation: fadeSlideIn 1s ease-out 1s both;
+        }
+
+        .status-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: #0f0;
+            border-radius: 50%;
+            margin-right: 0.5rem;
+            animation: blink 1.5s infinite;
+            box-shadow: 0 0 10px #0f0;
+        }
+
+        @keyframes blink {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.3;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .info-panel {
+                padding: 1.5rem;
+            }
+
+            .status {
+                bottom: 1rem;
+                right: 1rem;
+                padding: 0.8rem 1rem;
+                font-size: 0.8rem;
+            }
+
+            .bio-text {
+                font-size: 1rem;
+            }
+        }
+
+        /* Scanlines */
+        .scanlines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 0, 0, 0.15),
+                rgba(0, 0, 0, 0.15) 1px,
+                transparent 1px,
+                transparent 2px
+            );
+            pointer-events: none;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <!-- Background effects -->
+    <div class="bg-layer hex-grid"></div>
+    <div class="bg-layer">
+        <div class="neon-orb orb1"></div>
+        <div class="neon-orb orb2"></div>
+        <div class="neon-orb orb3"></div>
+    </div>
+    <div class="scanlines"></div>
+
+    <!-- Main content -->
+    <div class="container">
+        <div class="hero">
+            <h1 class="name" data-text="RASIK POKHREL">RASIK POKHREL</h1>
+            <div class="role">&lt; HTML CODER /&gt;</div>
+        </div>
+
+        <div class="info-panel">
+            <div class="corner corner-tr"></div>
+            <div class="corner corner-bl"></div>
+            <div class="corner corner-br"></div>
+
+            <p class="bio-text">
+                Crafting <span class="highlight">digital experiences</span> through the power of clean code.
+                Transforming ideas into <span class="highlight">pixel-perfect reality</span>, one tag at a time.
+                Where semantic structure meets cybernetic aesthetics.
+            </p>
+
+            <div class="skills">
+                <div class="skill-item" style="animation-delay: 0.8s;">
+                    <div class="skill-label">
+                        <span>HTML5</span>
+                        <span>95%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" style="width: 95%; animation-delay: 0.8s;"></div>
+                    </div>
+                </div>
+
+                <div class="skill-item" style="animation-delay: 1s;">
+                    <div class="skill-label">
+                        <span>CSS3</span>
+                        <span>90%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" style="width: 90%; animation-delay: 1s;"></div>
+                    </div>
+                </div>
+
+                <div class="skill-item" style="animation-delay: 1.2s;">
+                    <div class="skill-label">
+                        <span>JAVASCRIPT</span>
+                        <span>85%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" style="width: 85%; animation-delay: 1.2s;"></div>
+                    </div>
+                </div>
+
+                <div class="skill-item" style="animation-delay: 1.4s;">
+                    <div class="skill-label">
+                        <span>RESPONSIVE DESIGN</span>
+                        <span>92%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" style="width: 92%; animation-delay: 1.4s;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Status indicator -->
+    <div class="status">
+        <span class="status-dot"></span>
+        <span>SYSTEM_ONLINE</span>
+    </div>
+
+    <!-- Particles script -->
+    <script>
+        // Generate floating particles
+        const bgLayer = document.querySelectorAll('.bg-layer')[1];
+        for (let i = 0; i < 30; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            particle.style.animationDelay = Math.random() * 5 + 's';
+            bgLayer.appendChild(particle);
+        }
+    </script>
+</body>
+</html>
